@@ -36,6 +36,7 @@ export default function CatalogSkeleton() {
                   <div className="h-3 w-1/2 rounded bg-gray-200" />
                   <div className="h-4 w-full rounded bg-gray-200" />
                   <div className="h-5 w-1/3 rounded bg-gray-200" />
+                  <div className="h-11 w-full rounded-md bg-gray-200" />
                 </div>
               </div>
             ))}

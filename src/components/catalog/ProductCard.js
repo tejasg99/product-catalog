@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AddToCartButton from "@/components/cart/AddToCartButton";
 import { formatCategory, formatPrice } from "@/lib/format";
 
 export default function ProductCard({ product }) {
@@ -44,6 +45,8 @@ export default function ProductCard({ product }) {
             <span className="sr-only"> out of 5</span>
           </p>
         </div>
+
+        <AddToCartButton product={product} />
       </div>
     </article>
   );
