@@ -1,4 +1,8 @@
-const PRODUCTS_URL = "https://dummyjson.com/products?limit=100";
+// Only ask for the fields we use. Without this the API also sends reviews,
+// descriptions and more, and takes about twice as long to answer.
+// `id` is always included, so it doesn't need to be listed.
+const FIELDS = "title,price,rating,category,stock,thumbnail";
+const PRODUCTS_URL = `https://dummyjson.com/products?limit=100&select=${FIELDS}`;
 
 // Fetches the product list. Throws if anything goes wrong, so the caller
 // decides how to show the error. `signal` lets the caller cancel the request.

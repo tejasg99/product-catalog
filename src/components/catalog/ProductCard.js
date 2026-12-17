@@ -17,7 +17,7 @@ export default function ProductCard({ product }) {
           fill
           // Tells the browser how wide the image is shown at each screen
           // size, so it downloads a suitable file. Matches GRID_CLASSES.
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+          sizes="(min-width: 1024px) 240px, (min-width: 640px) 33vw, 50vw"
           className="object-contain p-4"
         />
       </div>
