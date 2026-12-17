@@ -2,6 +2,7 @@
 
 import { useCart } from "@/context/CartContext";
 import { calculateTotals } from "@/lib/cart";
+import { focusPageTitle } from "@/lib/focus";
 import CartItem from "./CartItem";
 import CouponForm from "./CouponForm";
 import EmptyCart from "./EmptyCart";
@@ -47,7 +48,10 @@ export default function Cart() {
             <CartItem
               item={item}
               onQuantityChange={(quantity) => setQuantity(item.id, quantity)}
-              onRemove={() => removeItem(item.id)}
+              onRemove={() => {
+                removeItem(item.id);
+                focusPageTitle(); // this item's button is about to disappear
+              }}
             />
           </li>
         ))}

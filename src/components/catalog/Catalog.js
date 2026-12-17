@@ -5,6 +5,7 @@ import ErrorMessage from "@/components/ui/ErrorMessage";
 import { useCatalogParams } from "@/hooks/useCatalogParams";
 import { useProducts } from "@/hooks/useProducts";
 import { filterAndSort, getCategories } from "@/lib/catalog";
+import { focusPageTitle } from "@/lib/focus";
 import CatalogSkeleton from "./CatalogSkeleton";
 import FilterPanel from "./FilterPanel";
 import NoResults from "./NoResults";
@@ -28,7 +29,10 @@ export default function Catalog() {
       <ErrorMessage
         title="We couldn't load the products"
         message="Check your internet connection and try again."
-        onRetry={retry}
+        onRetry={() => {
+          retry();
+          focusPageTitle(); // the retry button is about to disappear
+        }}
       />
     );
   }
@@ -85,7 +89,12 @@ export default function Catalog() {
           {visibleProducts.length > 0 ? (
             <ProductGrid products={visibleProducts} />
           ) : (
-            <NoResults onClear={clearFilters} />
+            <NoResults
+              onClear={() => {
+                clearFilters();
+                focusPageTitle(); // the clear button is about to disappear
+              }}
+            />
           )}
         </div>
       </div>

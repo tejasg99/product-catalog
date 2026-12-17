@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+/* One clear focus outline for everything. :focus-visible means it shows for
+   keyboard users, but not after clicking a button with the mouse. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-blue-700);
+    outline-offset: 2px;
+  }
+}

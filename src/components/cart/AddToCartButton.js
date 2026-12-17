@@ -17,9 +17,11 @@ export default function AddToCartButton({ product }) {
       type="button"
       // Every card has this button, so screen readers also get the title.
       aria-label={`${label}: ${product.title}`}
-      disabled={isLimitReached} // also true when the stock is 0
+      // Not `disabled`: that would drop keyboard focus the moment the last one
+      // is added. Pressing it does nothing, because the reducer checks stock.
+      aria-disabled={isLimitReached} // also true when the stock is 0
       onClick={() => addItem(product)}
-      className="mt-3 min-h-11 w-full cursor-pointer rounded-md bg-gray-900 px-2 py-2 text-sm font-medium text-white hover:bg-gray-700 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-600"
+      className="mt-3 min-h-11 w-full cursor-pointer rounded-md bg-gray-900 px-2 py-2 text-sm font-medium text-white hover:bg-gray-700 aria-disabled:cursor-not-allowed aria-disabled:bg-gray-200 aria-disabled:text-gray-600"
     >
       {label}
     </button>

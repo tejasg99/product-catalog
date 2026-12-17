@@ -1,8 +1,9 @@
 const BUTTON_CLASSES =
-  "size-11 cursor-pointer text-lg text-gray-900 hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-400 disabled:hover:bg-transparent";
+  "size-11 cursor-pointer text-lg text-gray-900 hover:bg-gray-100 aria-disabled:cursor-not-allowed aria-disabled:text-gray-400 aria-disabled:hover:bg-transparent";
 
-// The − and + buttons. The reducer enforces the same limits. Disabling the
-// buttons here only makes the limits visible.
+// The − and + buttons. They use aria-disabled instead of `disabled`, which
+// would drop keyboard focus as soon as a limit is reached. They can still be
+// pressed, but the reducer keeps the quantity between 1 and the stock.
 export default function QuantityControl({
   title,
   quantity,
@@ -14,7 +15,7 @@ export default function QuantityControl({
       <button
         type="button"
         aria-label={`Decrease quantity of ${title}`}
-        disabled={quantity <= 1}
+        aria-disabled={quantity <= 1}
         onClick={() => onQuantityChange(quantity - 1)}
         className={BUTTON_CLASSES}
       >
@@ -29,7 +30,7 @@ export default function QuantityControl({
       <button
         type="button"
         aria-label={`Increase quantity of ${title}`}
-        disabled={quantity >= stock}
+        aria-disabled={quantity >= stock}
         onClick={() => onQuantityChange(quantity + 1)}
         className={BUTTON_CLASSES}
       >

@@ -45,7 +45,7 @@ export default function CartItem({ item, onQuantityChange, onRemove }) {
           </button>
         </div>
 
-        {/* Explains why the + button is disabled. */}
+        {/* Explains why the + button stops working. */}
         {item.quantity >= item.stock && (
           <p className="mt-2 text-sm text-gray-600">
             Only {item.stock} in stock.
